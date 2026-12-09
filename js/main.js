@@ -275,25 +275,17 @@
     return tl;
   }
 
-  /* ---------- Photographs that unfold along a crease ---------- */
+  /* ---------- Essay photographs: the frame opens and the photo settles ---------- */
   function unfold(fig) {
     var media = $(".media", fig), img = $("img", media);
-    var holder = document.createElement("div"); holder.className = "fold-holder";
-    var flap = document.createElement("div"); flap.className = "fold-flap";
-    var shade = document.createElement("div"); shade.className = "fold-shade";
-    flap.appendChild(shade); holder.appendChild(flap); media.appendChild(holder);
-    var setBg = function () { flap.style.backgroundImage = "url('" + (img.currentSrc || img.src) + "')"; };
-    if (img.complete) setBg(); else img.addEventListener("load", setBg);
-    gsap.set(media, { opacity: 0, y: 40 });
-    gsap.set(img, { opacity: 0 });
-    ScrollTrigger.create({ trigger: fig, start: "top 82%", once: true, onEnter: function () {
-      setBg();
-      gsap.timeline({ onComplete: function () { holder.remove(); } })
-        .to(media, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" })
-        .set(img, { opacity: 1 }, 0)
-        .set(holder, { opacity: 1 }, 0)
-        .fromTo(flap, { rotationX: -178 }, { rotationX: 0, duration: 0.95, ease: "power3.inOut" }, 0.15)
-        .fromTo(shade, { opacity: 0.85 }, { opacity: 0, duration: 0.95, ease: "power2.in" }, 0.15);
+    if (!media || !img) return;
+    gsap.set(media, { clipPath: "inset(10% 8% 10% 8%)", opacity: 0 });
+    gsap.set(img, { scale: 1.12, transformOrigin: "50% 50%" });
+    ScrollTrigger.create({ trigger: fig, start: "top 85%", once: true, onEnter: function () {
+      gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: function () { gsap.set(media, { clearProps: "clipPath" }); } })
+        .to(media, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0)
+        .fromTo(media, { clipPath: "inset(10% 8% 10% 8%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1 }, 0)
+        .to(img, { scale: 1, duration: 1.3 }, 0);
     } });
   }
 

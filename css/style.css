@@ -732,9 +732,7 @@ sup.fn a { text-decoration: none; color: var(--accent); font-family: var(--f-san
 .hero-media, .room-media, .label-lab .media, .fig .media { position: relative; }
 .img-cover { position: absolute; inset: -1px; background: var(--paper); z-index: 2; will-change: transform; }
 .img-cover.dark-cover { background: var(--night); }
-.fold-holder { position: absolute; left: 0; right: 0; top: 50%; bottom: 0; perspective: 1400px; z-index: 2; opacity: 0; pointer-events: none; }
-.fold-flap { position: absolute; inset: 0; background-size: 100% 200%; background-position: center bottom; transform-origin: 50% 0; backface-visibility: hidden; will-change: transform; }
-.fold-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 14, 8, .85), rgba(20, 14, 8, .2)); }
+.fig .media { overflow: hidden; }
 .fig .media img { will-change: auto; }
 
 /* Repealed stamp */
