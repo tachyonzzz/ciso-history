@@ -603,7 +603,6 @@
     });
     if (seal && animate) {
       gsap.fromTo(seal, { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: seal, start: "top 85%", once: true } });
-      gsap.fromTo($(".spin", seal), { rotation: -30 }, { rotation: 30, svgOrigin: "200 200", ease: "none", scrollTrigger: { trigger: seal, start: "top bottom", end: "bottom top", scrub: true } });
     }
   }
 
@@ -778,16 +777,16 @@
     };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     function build() {
-      var name = form.elements.name.value.trim() || "A concerned constituent", state = form.elements.state.value;
+      var name = form.elements.name.value.trim(), state = form.elements.state.value;
       var picks = $$("input[name='issue']:checked", form).map(function (i) { return i.value; });
       if (!picks.length) picks = Object.keys(asks);
       var today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
       out.innerHTML = '<p class="addr">' + esc(today) + "<br>The Honorable [Your Representative or Senator]<br>Washington, D.C.</p>" +
-        "<p>Dear Member of Congress,</p><p>My name is " + esc(name) + (state ? ", and I am your constituent in " + esc(state) : "") + ". I am writing to ask you to defend the regulations that keep Americans safe.</p>" +
+        "<p>Dear Member of Congress,</p><p>" + (name ? "My name is " + esc(name) + (state ? ", and I am your constituent in " + esc(state) : "") + ". I am" : (state ? "I am your constituent in " + esc(state) + ", and I am" : "As a concerned constituent, I am")) + " writing to ask you to defend the regulations that keep Americans safe.</p>" +
         "<p>History shows what happens without them. " + picks.map(function (k) { return stories[k]; }).join(" ") + "</p>" +
         "<p>I respectfully ask that you " + picks.map(function (k) { return asks[k]; }).join("; and that you ") + ".</p>" +
         "<p>The Constitution gives Congress the power to regulate commerce so that it serves the general welfare. Please use it.</p>" +
-        '<p>Sincerely,</p><p class="sig">' + esc(name) + "</p>";
+        '<p>Sincerely,</p><p class="sig">' + (name ? esc(name) : "[Your name]") + "</p>";
     }
     form.addEventListener("input", build); form.addEventListener("change", build);
     form.addEventListener("submit", function (e) { e.preventDefault(); build(); });
