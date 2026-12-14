@@ -812,3 +812,4 @@ sup.fn a { text-decoration: none; color: var(--accent); font-family: var(--f-san
 /* Entrance: hidden only when JS + motion are on */
 .js:not(.no-anim) .ahero-title .ln, .js:not(.no-anim) .ahero-name, .js:not(.no-anim) .ahero-sub, .js:not(.no-anim) .ahero-cta, .js:not(.no-anim) .ahero-media { opacity: 0; }
 .no-anim .ahero-media { clip-path: inset(0 round 0); }
+.big-seal.lockup { width: 100%; max-width: 40rem; }
